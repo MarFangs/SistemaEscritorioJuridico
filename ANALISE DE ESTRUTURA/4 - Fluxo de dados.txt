@@ -1,0 +1,19 @@
+USUÁRIO (Browser)
+    ↓
+LOGIN_HTML (Form)
+    ↓
+/api/login (POST)
+    ↓
+SistemaAutenticacao.autenticar_usuario()
+    ↓
+Session criada
+    ↓
+Redireciona para /dashboard
+    ↓
+DASHBOARD_HTML carregado
+    ↓
+JavaScript faz chamadas para /api/...
+    ↓
+Flask retorna JSON
+    ↓
+JavaScript renderiza na página

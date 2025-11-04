@@ -1,0 +1,5 @@
+Tipo: Aplicação web Flask com interface HTML/CSS/JavaScript (híbrida local/web)
+Objetivo: Sistema de automação para escritório jurídico com gestão de processos, prazos e documentos
+Linguagem: Python (backend) + HTML/CSS/JS (frontend)
+Dados: Excel (.xlsx) como banco de dados temporário
+Tamanho: 2.836 linhas em app.py (muito grande para um único arquivo)

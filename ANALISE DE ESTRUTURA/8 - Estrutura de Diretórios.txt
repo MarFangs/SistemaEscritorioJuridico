@@ -1,0 +1,12 @@
+projeto/
+├── app.py                    (2.836 linhas - MONOLÍTICO)
+├── run.py                    (78 linhas)
+├── test_app.py               (128 linhas)
+├── README.md                 (250 linhas)
+├── requirements.txt
+├── dados/
+│   └── processos.xlsx
+├── uploads/
+├── documentos_gerados/
+├── backups/
+└── sistema_juridico.log

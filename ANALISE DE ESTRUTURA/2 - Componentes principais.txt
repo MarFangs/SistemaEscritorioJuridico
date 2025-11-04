@@ -1,0 +1,44 @@
+A) CLASSES PRINCIPAIS
+Classe AutomatizacaoEscritorio (linhas ~50-450)
+Responsabilidade central: gerenciar processos jurídicos
+Métodos principais:
+
+carregar_dados() - Lê arquivo Excel
+criar_estrutura_inicial() - Cria base de dados inicial
+adicionar_processo() - Insere novo processo
+atualizar_processo() - Modifica processo existente
+remover_processo() - Deleta processo
+salvar_dados() - Persiste em Excel
+obter_todos_processos() - Lista com cache LRU
+calcular_prazos() - Calcula status dos prazos
+gerar_contrato() - Cria documentos personalizados
+gerar_relatorio() - Gera estatísticas
+buscar_processos() - Busca por múltiplos campos
+
+Classe SistemaAutenticacao (linhas ~450-750)
+Responsabilidade: autenticação e validação de usuários
+Métodos principais:
+
+__init__() - Inicializa usuários de demo com hash
+_gerar_hash_demo() - Hash para demonstração
+hash_senha() - Hash seguro com salt
+verificar_senha() - Compara senha com hash
+validar_email() - Valida formato de email
+validar_cpf() - Valida CPF brasileiro
+criar_usuario() - Adiciona novo usuário
+autenticar_usuario() - Verifica credenciais
+validar_formato_usuario() - Valida email ou CPF
+
+B) CONFIGURAÇÃO FLASK
+
+logging - Sistema de logs completo (arquivo + console)
+app.secret_key - Chave de sessão segura
+CORS - Suporte para requisições cross-origin
+app.config['MAX_CONTENT_LENGTH'] - Limite de upload (16MB)
+Diretórios: uploads, dados, documentos_gerados, backups
+
+C) CONTEÚDO ESTÁTICO (HTML/CSS/JS)
+Duas páginas renderizadas como strings:
+
+LOGIN_HTML (~300 linhas) - Página de login com design moderno
+DASHBOARD_HTML (~800 linhas) - Interface principal com abas e tabelas

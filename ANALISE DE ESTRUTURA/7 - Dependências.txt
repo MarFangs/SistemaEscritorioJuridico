@@ -1,0 +1,7 @@
+flask
+flask-cors
+pandas
+python-docx
+openpyxl (implícito do pandas)
+
+Arquivo: requirements.txt (78 linhas) e run.py (verificação + inicialização)

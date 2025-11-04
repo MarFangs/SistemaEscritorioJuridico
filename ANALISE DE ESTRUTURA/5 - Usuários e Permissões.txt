@@ -1,0 +1,11 @@
+3 usuários de demo inclusos:
+
+admin@sistema.com / admin123 → Acesso total
+escritorio@juridico.com / juridico2025 → Gestão de processos
+123.456.789-00 / advogado123 → Acesso limitado
+
+Tipos de usuário:
+
+admin: Acesso total + gestão de usuários
+escritorio: Gestão de processos e documentos
+advogado: Acesso a processos específicos

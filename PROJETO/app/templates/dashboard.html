@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Automação - Escritório de Advocacia</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #008080;
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 { color: #2c3e50; font-size: 2.2em; }
+        .header p { color: #7f8c8d; font-size: 1.1em; }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #008080, #20B2AA);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .nav-tab:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .nav-tab.active {
+            background: rgba(255, 255, 255, 0.95);
+            color: #2c3e50;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content-panel {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .content-panel.active { display: block; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .btn-primary { background: linear-gradient(45deg, #008080, #20B2AA); color: white; }
+        .btn-success { background: linear-gradient(45deg, #56ab2f, #a8e6cf); color: white; }
+        .btn-danger { background: linear-gradient(45deg, #ff6b6b, #ee5a24); color: white; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #e9ecef; }
+        th { background: #f8f9fa; font-weight: 600; color: #2c3e50; }
+        tr:hover { background: #f8f9fa; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #2c3e50; }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: #fff;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .search-box input { padding-left: 45px; }
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .close {
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #7f8c8d;
+            padding: 5px;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .close:hover { background: #f8f9fa; color: #dc3545; }
+        
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .alert-success { background: #d4edda; border-left: 4px solid #28a745; color: #155724; }
+        .alert-danger { background: #f8d7da; border-left: 4px solid #dc3545; color: #721c24; }
+        
+        .logout-btn {
+            background: linear-gradient(45deg, #dc3545, #c82333);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .logout-btn:hover { transform: translateY(-2px); }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #007bff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1><i class="fas fa-balance-scale"></i> Sistema Jurídico</h1>
+                <p>Gestão de processos e prazos</p>
+            </div>
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar"></div>
+                <div>
+                    <div id="userName" style="font-weight: bold;"></div>
+                    <div id="userType" style="font-size: 0.9em; color: #666;"></div>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="processos">
+                <i class="fas fa-folder-open"></i> Processos
+            </button>
+            <button class="nav-tab" data-tab="prazos">
+                <i class="fas fa-clock"></i> Prazos
+            </button>
+            <button class="nav-tab" data-tab="documentos">
+                <i class="fas fa-file-contract"></i> Documentos
+            </button>
+            <button class="nav-tab" data-tab="relatorios">
+                <i class="fas fa-chart-bar"></i> Relatórios
+            </button>
+            <button class="nav-tab" data-tab="usuarios" id="tabUsuarios" style="display: none;">
+                <i class="fas fa-users-cog"></i> Usuários
+            </button>
+        </div>
+
+        <!-- Painel de Processos -->
+        <div class="content-panel active" id="processos">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2><i class="fas fa-folder-open"></i> Gestão de Processos</h2>
+                <button class="btn btn-primary" onclick="openModal('modalNovoProcesso')">
+                    <i class="fas fa-plus"></i> Novo Processo
+                </button>
+            </div>
+
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchProcessos" placeholder="Buscar por número, cliente ou advogado...">
+            </div>
+
+            <div class="table-container">
+                <table id="tabelaProcessos">
+                    <thead>
+                        <tr>
+                            <th>Número</th>
+                            <th>Cliente</th>
+                            <th>Advogado</th>
+                            <th>Tipo</th>
+                            <th>Data Cadastro</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyProcessos"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Painel de Prazos -->
+        <div class="content-panel" id="prazos">
+            <h2><i class="fas fa-clock"></i> Controle de Prazos</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card" style="border-left-color: #dc3545;">
+                    <div class="stat-number" id="statVencidos">0</div>
+                    <div class="stat-label">Vencidos</div>
+                </div>
+                <div class="stat-card" style="border-left-color: #ffc107;">
+                    <div class="stat-number" id="statCriticos">0</div>
+                    <div class="stat-label">Críticos</div>
+                </div>
+                <div class="stat-card" style="border-left-color: #fd7e14;">
+                    <div class="stat-number" id="statAtencao">0</div>
+                    <div class="stat-label">Atenção</div>
+                </div>
+                <div class="stat-card" style="border-left-color: #28a745;">
+                    <div class="stat-number" id="statNormais">0</div>
+                    <div class="stat-label">Normais</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Número</th>
+                            <th>Cliente</th>
+                            <th>Data Intimação</th>
+                            <th>Prazo Final</th>
+                            <th>Dias Restantes</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyPrazos">
+                        <!-- Dados serão inseridos via API -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Painel de Documentos -->
+        <div class="content-panel" id="documentos">
+            <h2><i class="fas fa-file-contract"></i> Geração de Documentos</h2>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                Funcionalidade de geração de contratos conectada ao backend Python.
+            </div>
+
+            <form id="formContrato">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="templateContrato">Template *</label>
+                        <select id="templateContrato" required>
+                            <option value="">Selecione um template</option>
+                            <option value="contrato_servicos">Contrato de Serviços Jurídicos</option>
+                            <option value="procuracao">Procuração</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="clienteContrato">Cliente *</label>
+                        <input type="text" id="clienteContrato" placeholder="Nome do cliente" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cpfContrato">CPF *</label>
+                        <input type="text" id="cpfContrato" placeholder="000.000.000-00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="advogadoContrato">Advogado Responsável *</label>
+                        <input type="text" id="advogadoContrato" placeholder="Nome do advogado" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="enderecoContrato">Endereço</label>
+                    <input type="text" id="enderecoContrato" placeholder="Endereço completo">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telefoneContrato">Telefone</label>
+                        <input type="text" id="telefoneContrato" placeholder="(00) 00000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailContrato">E-mail</label>
+                        <input type="email" id="emailContrato" placeholder="cliente@email.com">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-file-download"></i> Gerar Documento
+                </button>
+            </form>
+        </div>
+
+        <!-- Painel de Relatórios -->
+        <div class="content-panel" id="relatorios">
+            <h2><i class="fas fa-chart-bar"></i> Relatórios e Estatísticas</h2>
+            
+            <div class="form-row" style="margin-bottom: 20px;">
+                <div class="form-group">
+                    <label for="mesRelatorio">Mês</label>
+                    <select id="mesRelatorio">
+                        <option value="1">Janeiro</option>
+                        <option value="2">Fevereiro</option>
+                        <option value="3">Março</option>
+                        <option value="4">Abril</option>
+                        <option value="5">Maio</option>
+                        <option value="6">Junho</option>
+                        <option value="7">Julho</option>
+                        <option value="8">Agosto</option>
+                        <option value="9">Setembro</option>
+                        <option value="10">Outubro</option>
+                        <option value="11">Novembro</option>
+                        <option value="12">Dezembro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="anoRelatorio">Ano</label>
+                    <select id="anoRelatorio">
+                        <option value="2023">2023</option>
+                        <option value="2024">2024</option>
+                        <option value="2025">2025</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="gerarRelatorio()">
+                <i class="fas fa-chart-line"></i> Gerar Relatório
+            </button>
+
+            <div id="relatorioContent" style="margin-top: 20px;"></div>
+        </div>
+
+        <!-- Painel de Usuários (Admin) -->
+        <div class="content-panel" id="usuarios">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2><i class="fas fa-users-cog"></i> Gestão de Usuários</h2>
+                <button class="btn btn-primary" onclick="openModal('modalNovoUsuario')">
+                    <i class="fas fa-user-plus"></i> Novo Usuário
+                </button>
+            </div>
+
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <strong>Área Administrativa:</strong> Gerencie usuários do sistema, suas permissões e status.
+            </div>
+
+            <div class="table-container">
+                <table id="tabelaUsuarios">
+                    <thead>
+                        <tr>
+                            <th>Usuário</th>
+                            <th>Nome</th>
+                            <th>Tipo</th>
+                            <th>Status</th>
+                            <th>Último Acesso</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyUsuarios">
+                        <!-- Dados serão inseridos via API -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    
+    </div>
+
+    <!-- Modal Novo Processo -->
+    <div class="modal" id="modalNovoProcesso">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus"></i> Novo Processo</h3>
+                <button class="close" onclick="closeModal('modalNovoProcesso')">&times;</button>
+            </div>
+            
+            <form id="formNovoProcesso">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="numeroProcesso">Número do Processo *</label>
+                        <input type="text" id="numeroProcesso" required placeholder="001/2025">
+                    </div>
+                    <div class="form-group">
+                        <label for="clienteProcesso">Cliente *</label>
+                        <input type="text" id="clienteProcesso" required placeholder="Nome do cliente">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="advogadoProcesso">Advogado Responsável *</label>
+                        <input type="text" id="advogadoProcesso" required placeholder="Nome do advogado">
+                    </div>
+                    <div class="form-group">
+                        <label for="tipoAcao">Tipo de Ação *</label>
+                        <select id="tipoAcao" required>
+                            <option value="">Selecione</option>
+                            <option value="Cível">Cível</option>
+                            <option value="Trabalhista">Trabalhista</option>
+                            <option value="Penal">Penal</option>
+                            <option value="Família">Família</option>
+                            <option value="Tributário">Tributário</option>
+                            <option value="Administrativo">Administrativo</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="dataIntimacao">Data da Intimação</label>
+                        <input type="date" id="dataIntimacao">
+                    </div>
+                    <div class="form-group">
+                        <label for="diasPrazo">Dias de Prazo</label>
+                        <input type="number" id="diasPrazo" value="15" min="1" max="365">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                    <button type="button" class="btn" style="background: #6c757d; color: white;" onclick="closeModal('modalNovoProcesso')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Salvar Processo
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Novo Usuário -->
+    <div class="modal" id="modalNovoUsuario">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Novo Usuário</h3>
+                <button class="close" onclick="closeModal('modalNovoUsuario')">&times;</button>
+            </div>
+            
+            <form id="formNovoUsuario">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="usuarioNovo">Usuário (Email/CPF) *</label>
+                        <input type="text" id="usuarioNovo" required placeholder="usuario@email.com ou 000.000.000-00">
+                    </div>
+                    <div class="form-group">
+                        <label for="senhaNova">Senha *</label>
+                        <input type="password" id="senhaNova" required placeholder="Mínimo 6 caracteres">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nomeUsuario">Nome Completo *</label>
+                        <input type="text" id="nomeUsuario" required placeholder="Nome do usuário">
+                    </div>
+                    <div class="form-group">
+                        <label for="tipoUsuario">Tipo de Usuário *</label>
+                        <select id="tipoUsuario" required>
+                            <option value="">Selecione</option>
+                            <option value="admin">Administrador</option>
+                            <option value="escritorio">Escritório</option>
+                            <option value="advogado">Advogado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="usuarioAtivo" checked> Usuário Ativo
+                    </label>
+                </div>
+
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                    <button type="button" class="btn" style="background: #6c757d; color: white;" onclick="closeModal('modalNovoUsuario')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Salvar Usuário
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <!-- Modal Editar Usuário -->
+    <div class="modal" id="modalEditarUsuario">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-edit"></i> Editar Usuário</h3>
+                <button class="close" onclick="closeModal('modalEditarUsuario')">&times;</button>
+            </div>
+            
+            <form id="formEditarUsuario">
+                <input type="hidden" id="usuarioEditando" value="">
+                
+                <div class="form-group">
+                    <label for="usuarioEditarEmail">Usuário (Email/CPF)</label>
+                    <input type="text" id="usuarioEditarEmail" readonly style="background: #f0f0f0; cursor: not-allowed;">
+                    <small style="color: #666;">O usuário não pode ser alterado</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="nomeEditar">Nome Completo *</label>
+                    <input type="text" id="nomeEditar" required placeholder="Nome do usuário">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tipoEditar">Tipo de Usuário *</label>
+                        <select id="tipoEditar" required>
+                            <option value="">Selecione</option>
+                            <option value="admin">Administrador</option>
+                            <option value="escritorio">Escritório</option>
+                            <option value="advogado">Advogado</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="ativoEditar" checked> Usuário Ativo
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="senhaEditar">Nova Senha (deixe em branco para não alterar)</label>
+                    <input type="password" id="senhaEditar" placeholder="Somente se quiser alterar">
+                    <small style="color: #666;">Mínimo 6 caracteres</small>
+                </div>
+
+                <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                    <button type="button" class="btn" style="background: #6c757d; color: white;" onclick="closeModal('modalEditarUsuario')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Salvar Alterações
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        const API_BASE_URL = '';
+
+        async function apiCall(endpoint, method = 'GET', data = null) {
+            try {
+                const options = {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' }
+                };
+                if (data) options.body = JSON.stringify(data);
+
+                const response = await fetch(`${API_BASE_URL}/api/${endpoint}`, options);
+                const result = await response.json();
+
+                if (!response.ok) throw new Error(result.error || 'Erro na requisição');
+                return result;
+            } catch (error) {
+                console.error('Erro na API:', error);
+                throw error;
+            }
+        }
+
+        // Navegação entre abas
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.content-panel').forEach(p => p.classList.remove('active'));
+                
+                this.classList.add('active');
+                document.getElementById(this.dataset.tab).classList.add('active');
+                
+                if (this.dataset.tab === 'processos') carregarProcessos();
+                if (this.dataset.tab === 'prazos') carregarPrazos();
+                if (this.dataset.tab === 'usuarios') carregarUsuarios();
+            });
+        });
+
+        // Carregar processos
+        async function carregarProcessos() {
+            const tbody = document.getElementById('bodyProcessos');
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">Carregando...</td></tr>';
+            
+            try {
+                const data = await apiCall('processos');
+                tbody.innerHTML = '';
+                
+                data.processos.forEach(processo => {
+                    const row = tbody.insertRow();
+                    row.innerHTML = `
+                        <td>${processo.numero}</td>
+                        <td>${processo.cliente}</td>
+                        <td>${processo.advogado}</td>
+                        <td>${processo.tipo}</td>
+                        <td>${formatarData(processo.dataCadastro)}</td>
+                        <td><span style="padding: 4px 12px; background: #d4edda; color: #155724; border-radius: 20px; font-size: 12px; font-weight: 600;">${processo.status}</span></td>
+                        <td>
+                            <button class="btn" style="background: #17a2b8; color: white; padding: 5px 10px; margin-right: 5px;" onclick="editarProcesso('${processo.numero}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn" style="background: #dc3545; color: white; padding: 5px 10px;" onclick="excluirProcesso('${processo.numero}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                });
+            } catch (error) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color: red;">Erro ao carregar processos</td></tr>';
+            }
+        }
+
+        function formatarData(data) {
+            if (!data) return '-';
+            return new Date(data).toLocaleDateString('pt-BR');
+        }
+
+        // Carregar prazos
+async function carregarPrazos() {
+    const tbody = document.getElementById('bodyPrazos');
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Carregando...</td></tr>';
+    
+    try {
+        const data = await apiCall('prazos');
+        tbody.innerHTML = '';
+        
+        // Inicializar contadores
+        const stats = {
+            vencidos: 0,
+            criticos: 0,
+            atencao: 0,
+            normais: 0
+        };
+        
+        // Contar por status
+        data.prazos.forEach(prazo => {
+            const status = prazo.statusPrazo || 'normal';
+            if (status === 'vencido') stats.vencidos++;
+            else if (status === 'critico') stats.criticos++;
+            else if (status === 'atencao') stats.atencao++;
+            else if (status === 'normal') stats.normais++;
+        });
+        
+        // Atualizar cards de estatísticas
+        document.getElementById('statVencidos').textContent = stats.vencidos;
+        document.getElementById('statCriticos').textContent = stats.criticos;
+        document.getElementById('statAtencao').textContent = stats.atencao;
+        document.getElementById('statNormais').textContent = stats.normais;
+        
+        // Ordenar por urgência (vencidos primeiro)
+        const ordemUrgencia = { 'vencido': 1, 'critico': 2, 'atencao': 3, 'normal': 4, 'sem_intimacao': 5 };
+        data.prazos.sort((a, b) => {
+            const ordemA = ordemUrgencia[a.statusPrazo] || 6;
+            const ordemB = ordemUrgencia[b.statusPrazo] || 6;
+            return ordemA - ordemB;
+        });
+        
+        // Renderizar tabela
+        if (data.prazos.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color: #666;">Nenhum processo cadastrado</td></tr>';
+            return;
+        }
+        
+        data.prazos.forEach(prazo => {
+            const row = tbody.insertRow();
+            
+            // Definir cores por status
+            const statusConfig = {
+                'vencido': {
+                    bg: '#f8d7da',
+                    color: '#721c24',
+                    label: 'VENCIDO',
+                    rowBg: '#fff5f5'
+                },
+                'critico': {
+                    bg: '#fff3cd',
+                    color: '#856404',
+                    label: 'CRÍTICO',
+                    rowBg: '#fffbf0'
+                },
+                'atencao': {
+                    bg: '#ffeaa7',
+                    color: '#6c5ce7',
+                    label: 'ATENÇÃO',
+                    rowBg: '#fffef5'
+                },
+                'normal': {
+                    bg: '#d4edda',
+                    color: '#155724',
+                    label: 'NORMAL',
+                    rowBg: '#ffffff'
+                },
+                'sem_intimacao': {
+                    bg: '#e2e3e5',
+                    color: '#383d41',
+                    label: 'SEM INTIMAÇÃO',
+                    rowBg: '#ffffff'
+                }
+            };
+            
+            const config = statusConfig[prazo.statusPrazo] || statusConfig['normal'];
+            
+            // Destacar linhas urgentes
+            if (prazo.statusPrazo === 'vencido' || prazo.statusPrazo === 'critico') {
+                row.style.backgroundColor = config.rowBg;
+            }
+            
+            // Calcular cor dos dias restantes
+            let corDias = '#28a745'; // verde
+            if (prazo.diasRestantes !== null) {
+                if (prazo.diasRestantes < 0) corDias = '#dc3545'; // vermelho
+                else if (prazo.diasRestantes <= 2) corDias = '#ffc107'; // amarelo
+                else if (prazo.diasRestantes <= 5) corDias = '#fd7e14'; // laranja
+            }
+            
+            row.innerHTML = `
+                <td><strong>${prazo.numero}</strong></td>
+                <td>${prazo.cliente}</td>
+                <td>${prazo.dataIntimacao ? formatarData(prazo.dataIntimacao) : '-'}</td>
+                <td>${prazo.prazoFinal ? formatarData(prazo.prazoFinal) : '-'}</td>
+                <td style="font-weight: bold; color: ${corDias}">
+                    ${prazo.diasRestantes !== null ? prazo.diasRestantes : '-'}
+                </td>
+                <td>
+                    <span style="padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; background: ${config.bg}; color: ${config.color}">
+                        ${config.label}
+                    </span>
+                </td>
+            `;
+        });
+        
+        // Mostrar alerta se houver prazos urgentes
+        if (stats.vencidos > 0) {
+            mostrarAlerta('danger', `⚠️ ATENÇÃO: ${stats.vencidos} processo(s) com prazo vencido!`);
+        } else if (stats.criticos > 0) {
+            mostrarAlerta('warning', `⚠️ ATENÇÃO: ${stats.criticos} processo(s) em situação crítica!`);
+        }
+        
+    } catch (error) {
+        console.error('Erro ao carregar prazos:', error);
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color: red;">Erro ao carregar prazos</td></tr>';
+        mostrarAlerta('danger', 'Erro ao carregar prazos: ' + error.message);
+    }
+}
+
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        async function editarProcesso(numero) {
+            try {
+                const data = await apiCall('processos');
+                const processo = data.processos.find(p => p.numero === numero);
+                
+                if (processo) {
+                    // Preencher formulário com dados do processo
+                    document.getElementById('numeroProcesso').value = processo.numero;
+                    document.getElementById('clienteProcesso').value = processo.cliente;
+                    document.getElementById('advogadoProcesso').value = processo.advogado;
+                    document.getElementById('tipoAcao').value = processo.tipo;
+                    document.getElementById('dataIntimacao').value = processo.dataIntimacao || '';
+                    document.getElementById('diasPrazo').value = processo.diasPrazo || 15;
+                    
+                    // Marcar como edição
+                    document.querySelector('#modalNovoProcesso .modal-header h3').innerHTML = '<i class="fas fa-edit"></i> Editar Processo';
+                    document.getElementById('formNovoProcesso').setAttribute('data-editing', numero);
+
+                    // Desabilitar campo de número (não pode ser alterado)
+                    document.getElementById('numeroProcesso').readOnly = true;
+                    document.getElementById('numeroProcesso').style.backgroundColor = '#f0f0f0';
+                    document.getElementById('numeroProcesso').style.cursor = 'not-allowed';
+                    
+                    openModal('modalNovoProcesso');
+                } else {
+                    mostrarAlerta('danger', 'Processo não encontrado');
+                }
+            } catch (error) {
+                mostrarAlerta('danger', 'Erro ao carregar processo: ' + error.message);
+            }
+        }
+
+        async function excluirProcesso(numero) {
+            if (confirm('Tem certeza que deseja excluir este processo?')) {
+                try {
+                    const response = await fetch(`/api/processos/${numero}`, {
+                        method: 'DELETE'
+                    });
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        alert('Processo excluído com sucesso');
+                        carregarProcessos();
+                    } else {
+                        alert('Erro: ' + data.error);
+                    }
+                } catch (error) {
+                    alert('Erro ao excluir processo');
+                }
+            }
+        }
+
+        // Form submission para novo/editar processo
+        document.getElementById('formNovoProcesso').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+             const numeroEditando = this.getAttribute('data-editing');
+    
+            const dados = {
+                numero: document.getElementById('numeroProcesso').value,
+                cliente: document.getElementById('clienteProcesso').value,
+                advogado: document.getElementById('advogadoProcesso').value,
+                tipo: document.getElementById('tipoAcao').value,
+                dataIntimacao: document.getElementById('dataIntimacao').value,
+                diasPrazo: parseInt(document.getElementById('diasPrazo').value) || 15  // GARANTIR QUE ENVIA
+            };
+            
+            try {
+                let response;
+                if (numeroEditando) {
+                    // Editar processo existente
+                    response = await fetch(`/api/processos/${encodeURIComponent(numeroEditando)}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(dados)
+                    });
+                } else {
+                    // Criar novo processo
+                    response = await fetch('/api/processos', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(dados)
+                    });
+                }
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    mostrarAlerta('success', numeroEditando ? 'Processo atualizado com sucesso!' : 'Processo adicionado com sucesso!');
+                    closeModal('modalNovoProcesso');
+                    carregarProcessos();
+                    // Resetar formulário
+                    document.getElementById('formNovoProcesso').reset();
+                    document.getElementById('formNovoProcesso').removeAttribute('data-editing');
+                    document.querySelector('#modalNovoProcesso .modal-header h3').innerHTML = '<i class="fas fa-plus"></i> Novo Processo';
+                    // Re-habilitar campo de número
+                    document.getElementById('numeroProcesso').readOnly = false;
+                    document.getElementById('numeroProcesso').style.backgroundColor = '';
+                    document.getElementById('numeroProcesso').style.cursor = '';
+                } else {
+                    mostrarAlerta('danger', 'Erro: ' + data.error);
+                }
+            } catch (error) {
+                mostrarAlerta('danger', 'Erro ao salvar processo: ' + error.message);
+            }
+        });
+
+        async function logout() {
+            try {
+                await fetch('/api/logout', { method: 'POST' });
+                window.location.href = '/';
+            } catch (error) {
+                console.error('Erro no logout:', error);
+            }
+        }
+
+        // Carregar dados do usuário
+        async function carregarUsuario() {
+            try {
+                const response = await fetch('/api/usuario');
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('userName').textContent = data.usuario.nome;
+                    document.getElementById('userType').textContent = data.usuario.tipo;
+                    document.getElementById('userAvatar').textContent = data.usuario.nome.charAt(0).toUpperCase();
+                    
+                    // Mostrar aba de usuários apenas para admin
+                    if (data.usuario.tipo === 'admin') {
+                        document.getElementById('tabUsuarios').style.display = 'block';
+                    }
+                }
+            } catch (error) {
+                console.error('Erro ao carregar usuário:', error);
+            }
+        }
+
+        // Gerar contrato
+        document.getElementById('formContrato').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const dados = {
+                template: document.getElementById('templateContrato').value,
+                nome: document.getElementById('clienteContrato').value,
+                cpf: document.getElementById('cpfContrato').value,
+                advogado: document.getElementById('advogadoContrato').value,
+                endereco: document.getElementById('enderecoContrato').value,
+                telefone: document.getElementById('telefoneContrato').value,
+                email: document.getElementById('emailContrato').value
+            };
+            
+            try {
+                const response = await fetch('/api/gerar-contrato', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(dados)
+                });
+                
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `${dados.template}_${dados.nome}.txt`;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                    
+                    mostrarAlerta('success', 'Documento gerado e baixado com sucesso!');
+                    this.reset();
+                } else {
+                    throw new Error('Erro ao gerar documento');
+                }
+            } catch (error) {
+                mostrarAlerta('danger', 'Erro ao gerar documento: ' + error.message);
+            }
+        });
+
+        // Gerar relatório
+        async function gerarRelatorio() {
+            const mes = parseInt(document.getElementById('mesRelatorio').value);
+            const ano = parseInt(document.getElementById('anoRelatorio').value);
+            
+            try {
+                const data = await apiCall(`relatorios?mes=${mes}&ano=${ano}`);
+                
+                let relatorioHTML = `
+                    <div class="alert alert-info">
+                        <i class="fas fa-calendar"></i>
+                        <strong>Relatório do período:</strong> ${data.relatorio.periodo}
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">${data.relatorio.totalProcessos}</div>
+                            <div class="stat-label">Total de Processos</div>
+                        </div>
+                `;
+                
+                if (data.relatorio.totalProcessos > 0) {
+
+                    const advogados = Object.keys(data.relatorio.processosPorAdvogado || {}).length;
+                    const tiposAcao = Object.keys(data.relatorio.processosPorTipo || {}).length;
+                    relatorioHTML += `
+                        <div class="stat-card" style="border-left-color: #28a745;">
+                            <div class="stat-number">${Object.keys(data.relatorio.processosPorAdvogado).length}</div>
+                            <div class="stat-label">Advogados Ativos</div>
+                        </div>
+                        <div class="stat-card" style="border-left-color: #17a2b8;">
+                            <div class="stat-number">${Object.keys(data.relatorio.processosPorTipo).length}</div>
+                            <div class="stat-label">Tipos de Ação</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+                        <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                            <h4 style="margin-bottom: 15px; color: #2c3e50;"><i class="fas fa-user-tie"></i> Processos por Advogado</h4>
+                            ${Object.entries(data.relatorio.processosPorAdvogado).map(([advogado, count]) => 
+                                `<div style="display: flex; justify-content: space-between; margin-bottom: 8px; padding: 8px; background: #f8f9fa; border-radius: 5px;">
+                                    <span>${advogado}</span>
+                                    <span style="font-weight: bold; color: #667eea;">${count}</span>
+                                </div>`
+                            ).join('')}
+                        </div>
+                        
+                        <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                            <h4 style="margin-bottom: 15px; color: #2c3e50;"><i class="fas fa-gavel"></i> Processos por Tipo</h4>
+                            ${Object.entries(data.relatorio.processosPorTipo).map(([tipo, count]) => 
+                                `<div style="display: flex; justify-content: space-between; margin-bottom: 8px; padding: 8px; background: #f8f9fa; border-radius: 5px;">
+                                    <span>${tipo}</span>
+                                    <span style="font-weight: bold; color: #667eea;">${count}</span>
+                                </div>`
+                            ).join('')}
+                        </div>
+                    </div>
+                    
+                    <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-top: 20px;">
+                        <h4 style="margin-bottom: 15px; color: #2c3e50;"><i class="fas fa-clock"></i> Status dos Prazos</h4>
+                        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px;">
+                            <div style="text-align: center; padding: 15px; background: #f8d7da; border-radius: 8px;">
+                                <div style="font-size: 2em; font-weight: bold; color: #721c24;">${data.relatorio.statusPrazos?.vencidos || 0}</div>
+                                <div style="color: #721c24; font-weight: 600;">Vencidos</div>
+                            </div>
+                            <div style="text-align: center; padding: 15px; background: #fff3cd; border-radius: 8px;">
+                                <div style="font-size: 2em; font-weight: bold; color: #856404;">${data.relatorio.statusPrazos?.criticos || 0}</div>
+                                <div style="color: #856404; font-weight: 600;">Críticos</div>
+                            </div>
+                             <div style="text-align: center; padding: 15px; background: #ffeaa7; border-radius: 8px;">
+                                <div style="font-size: 2em; font-weight: bold; color: #6c5ce7;">${data.relatorio.statusPrazos?.atencao || 0}</div>
+                                <div style="color: #6c5ce7; font-weight: 600;">Atenção</div>
+                            </div>
+                            <div style="text-align: center; padding: 15px; background: #d4edda; border-radius: 8px;">
+                                <div style="font-size: 2em; font-weight: bold; color: #155724;">${data.relatorio.statusPrazos?.normais || 0}</div>
+                                <div style="color: #155724; font-weight: 600;">Normais</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                    `;
+                } else {
+                    relatorioHTML += `</div><p style="text-align: center; margin-top: 20px; color: #7f8c8d; font-style: italic;">${data.relatorio.mensagem}</p>`;
+                }
+
+                relatorioHTML += `
+                <div style="text-align: center; margin-top: 30px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                    <small style="color: #6c757d;">
+                        <i class="fas fa-info-circle"></i> 
+                        Relatório gerado em: ${data.relatorio.dataGeracao}
+                    </small>
+                </div>
+                `;
+                
+                document.getElementById('relatorioContent').innerHTML = relatorioHTML;
+            } catch (error) {
+                console.error('Erro ao gerar relatório:', error);
+                mostrarAlerta('danger', 'Erro ao gerar relatório: ' + error.message);
+            }
+        }
+
+        // Função para mostrar alertas
+        function mostrarAlerta(tipo, mensagem) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${tipo}`;
+            alertDiv.innerHTML = `
+                <i class="fas fa-${tipo === 'success' ? 'check-circle' : tipo === 'danger' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                ${mensagem}
+            `;
+            
+            const container = document.querySelector('.container');
+            container.insertBefore(alertDiv, container.children[1]);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+
+        // Fechar modal ao clicar fora
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Carregar usuários (Admin)
+        async function carregarUsuarios() {
+            const tbody = document.getElementById('bodyUsuarios');
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Carregando...</td></tr>';
+            
+            try {
+                const data = await apiCall('usuarios');
+                tbody.innerHTML = '';
+                
+                data.usuarios.forEach(usuario => {
+                    const row = tbody.insertRow();
+                    const statusClass = usuario.ativo ? 'status-ativo' : 'status-inativo';
+                    const tipoClass = {
+                        'admin': 'background: #dc3545; color: white;',
+                        'escritorio': 'background: #17a2b8; color: white;',
+                        'advogado': 'background: #28a745; color: white;'
+                    }[usuario.tipo] || '';
+                    
+                    row.innerHTML = `
+                        <td>${usuario.usuario}</td>
+                        <td>${usuario.nome}</td>
+                        <td><span style="padding: 4px 8px; border-radius: 12px; font-size: 11px; font-weight: 600; ${tipoClass}">${usuario.tipo.toUpperCase()}</span></td>
+                        <td><span class="status-badge ${statusClass}">${usuario.ativo ? 'ATIVO' : 'INATIVO'}</span></td>
+                        <td>${usuario.ultimoAcesso || 'Nunca'}</td>
+                        <td>
+                            <button class="btn" style="background: #17a2b8; color: white; padding: 5px 10px; margin-right: 5px;" onclick="editarUsuario('${usuario.usuario}')">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn" style="background: ${usuario.ativo ? '#ffc107' : '#28a745'}; color: white; padding: 5px 10px; margin-right: 5px;" onclick="toggleUsuario('${usuario.usuario}', ${usuario.ativo})">
+                                <i class="fas fa-${usuario.ativo ? 'ban' : 'check'}"></i>
+                            </button>
+                            <button class="btn" style="background: #dc3545; color: white; padding: 5px 10px;" onclick="excluirUsuario('${usuario.usuario}')">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                });
+            } catch (error) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color: red;">Erro ao carregar usuários</td></tr>';
+                mostrarAlerta('danger', 'Erro ao carregar usuários: ' + error.message);
+            }
+        }
+
+        // Form submission para novo usuário
+        document.getElementById('formNovoUsuario').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const dados = {
+                usuario: document.getElementById('usuarioNovo').value,
+                senha: document.getElementById('senhaNova').value,
+                nome: document.getElementById('nomeUsuario').value,
+                tipo: document.getElementById('tipoUsuario').value,
+                ativo: document.getElementById('usuarioAtivo').checked
+            };
+            
+            try {
+                const response = await fetch('/api/usuarios', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dados)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    mostrarAlerta('success', 'Usuário criado com sucesso!');
+                    closeModal('modalNovoUsuario');
+                    carregarUsuarios();
+                    document.getElementById('formNovoUsuario').reset();
+                } else {
+                    mostrarAlerta('danger', 'Erro: ' + data.error);
+                }
+            } catch (error) {
+                mostrarAlerta('danger', 'Erro ao criar usuário: ' + error.message);
+            }
+        });
+
+        // Form submission para editar usuário
+        document.getElementById('formEditarUsuario').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email_ou_cpf = document.getElementById('usuarioEditando').value;
+            const senha = document.getElementById('senhaEditar').value;
+            
+            const dados = {
+                nome: document.getElementById('nomeEditar').value,
+                tipo: document.getElementById('tipoEditar').value,
+                ativo: document.getElementById('ativoEditar').checked
+            };
+            
+            // Adicionar senha apenas se foi preenchida
+            if (senha && senha.trim() !== '') {
+                dados.senha = senha;
+            }
+            
+            try {
+                const response = await fetch(`/api/usuarios/${encodeURIComponent(email_ou_cpf)}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dados)
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    mostrarAlerta('success', 'Usuário atualizado com sucesso!');
+                    closeModal('modalEditarUsuario');
+                    carregarUsuarios();
+                    document.getElementById('formEditarUsuario').reset();
+                } else {
+                    mostrarAlerta('danger', 'Erro: ' + data.error);
+                }
+            } catch (error) {
+                mostrarAlerta('danger', 'Erro ao atualizar usuário: ' + error.message);
+            }
+        });
+
+        // Toggle status do usuário
+        async function toggleUsuario(usuario, ativoAtual) {
+            try {
+                const response = await fetch(`/api/usuarios/${usuario}/toggle`, {
+                    method: 'PUT'
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    mostrarAlerta('success', `Usuário ${ativoAtual ? 'desativado' : 'ativado'} com sucesso!`);
+                    carregarUsuarios();
+                } else {
+                    mostrarAlerta('danger', 'Erro: ' + data.error);
+                }
+            } catch (error) {
+                mostrarAlerta('danger', 'Erro ao alterar status: ' + error.message);
+            }
+        }
+
+        // Excluir usuário
+        async function excluirUsuario(usuario) {
+            if (confirm('Tem certeza que deseja excluir este usuário? Esta ação não pode ser desfeita.')) {
+                try {
+                    const response = await fetch(`/api/usuarios/${usuario}`, {
+                        method: 'DELETE'
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        mostrarAlerta('success', 'Usuário excluído com sucesso!');
+                        carregarUsuarios();
+                    } else {
+                        mostrarAlerta('danger', 'Erro: ' + data.error);
+                    }
+                } catch (error) {
+                    mostrarAlerta('danger', 'Erro ao excluir usuário: ' + error.message);
+                }
+            }
+        }
+
+        // Editar usuário
+        async function editarUsuario(email_ou_cpf) {
+    try {
+        // Buscar dados do usuário
+        const data = await apiCall('usuarios');
+        const usuario = data.usuarios.find(u => u.usuario === email_ou_cpf || u.email_ou_cpf === email_ou_cpf);
+        
+        if (!usuario) {
+            mostrarAlerta('danger', 'Usuário não encontrado');
+            return;
+        }
+        
+        // Preencher formulário
+        document.getElementById('usuarioEditando').value = usuario.usuario || usuario.email_ou_cpf;
+        document.getElementById('usuarioEditarEmail').value = usuario.usuario || usuario.email_ou_cpf;
+        document.getElementById('nomeEditar').value = usuario.nome;
+        document.getElementById('tipoEditar').value = usuario.tipo;
+        document.getElementById('ativoEditar').checked = usuario.ativo;
+        document.getElementById('senhaEditar').value = '';
+        
+        // Abrir modal
+        openModal('modalEditarUsuario');
+        
+    } catch (error) {
+        mostrarAlerta('danger', 'Erro ao carregar dados do usuário: ' + error.message);
+    }
+}
+
+        // Inicializar aplicação
+        function inicializar() {
+            const hoje = new Date();
+            document.getElementById('mesRelatorio').value = hoje.getMonth() + 1;
+            document.getElementById('anoRelatorio').value = hoje.getFullYear();
+            
+            carregarUsuario();
+            carregarProcessos();
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', inicializar);
+    </script>
+</body>
+</html>

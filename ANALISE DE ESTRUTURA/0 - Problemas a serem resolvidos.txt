@@ -1,0 +1,21 @@
+🔴 CRÍTICOS
+
+Tudo em 1 arquivo - 2.836 linhas em um único app.py
+HTML/CSS/JS embedado - Strings gigantes em Python
+Sem banco de dados real - Usando Excel como BD temporário
+Sem tratamento de concorrência - Múltiplas requisições simultâneas
+Cache manual - @lru_cache sem invalidação adequada
+
+🟡 IMPORTANTES
+
+Sem modularização - Mistura de responsabilidades
+Documentação inline pobre - Código está em português, difícil de manter
+Sem separação de camadas - Models, Views, Controllers misturados
+Sem testes unitários - Apenas test_app.py básico
+Sem configuração por ambiente - Dev, staging, prod iguais
+
+🟢 MENORES
+
+Path absoluto vs relativo - Alguns caminhos podem quebrar
+Sem validação de data - Alguns campos aceitam qualquer coisa
+Sem paginação - Carrega todos os processos de uma vez

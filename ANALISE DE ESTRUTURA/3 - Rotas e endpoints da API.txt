@@ -1,0 +1,37 @@
+Rotas de Página
+
+GET / - Login (redireciona se autenticado)
+GET /dashboard - Dashboard principal (requer autenticação)
+
+API - Autenticação
+
+POST /api/login - Login do usuário
+POST /api/logout - Logout
+GET /api/usuario - Dados do usuário logado
+
+API - Processos
+
+GET /api/processos - Listar todos
+POST /api/processos - Criar novo
+PUT /api/processos/<numero> - Atualizar
+DELETE /api/processos/<numero> - Excluir
+
+API - Prazos e Relatórios
+
+GET /api/prazos - Listar com cálculos
+GET /api/relatorios - Gerar estatísticas
+GET /api/buscar - Buscar processos
+
+API - Documentos e Utilitários
+
+POST /api/documentos/gerar - Gerar contrato
+POST /api/gerar-contrato - Endpoint alternativo
+POST /api/backup - Download de backup
+GET /api/status - Status do sistema
+
+API - Usuários (Admin Only)
+
+GET /api/usuarios - Listar usuários
+POST /api/usuarios - Criar usuário
+PUT /api/usuarios/<usuario>/toggle - Ativar/desativar
+DELETE /api/usuarios/<usuario> - Excluir usuário

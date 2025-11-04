@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Jurídico - Login</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #2E8B87 0%, #008080 50%, #20B2AA 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='9' cy='9' r='1'/%3E%3Ccircle cx='49' cy='49' r='1'/%3E%3Ccircle cx='19' cy='29' r='1'/%3E%3Ccircle cx='39' cy='39' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 48px 40px;
+            box-shadow: 0 32px 64px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            z-index: 10;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #008080, #20B2AA);
+            border-radius: 22px;
+            margin: 0 auto 24px;
+            box-shadow: 0 12px 28px rgba(0, 128, 128, 0.35);
+        }
+
+        .logo i {
+            font-size: 36px;
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a202c;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            color: #374151;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 18px;
+            z-index: 2;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 58px;
+            padding: 0 58px 0 58px;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            font-size: 16px;
+            background: #ffffff;
+            transition: all 0.3s ease;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #008080;
+            box-shadow: 0 0 0 6px rgba(0, 128, 128, 0.12);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            cursor: pointer;
+            font-size: 18px;
+            z-index: 2;
+        }
+
+        .password-toggle:hover {
+            color: #008080;
+        }
+
+        .btn-login {
+            width: 100%;
+            height: 58px;
+            background: linear-gradient(135deg, #008080, #20B2AA);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 36px;
+            box-shadow: 0 8px 20px rgba(0, 128, 128, 0.35);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-login:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(0, 128, 128, 0.45);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .alert {
+            padding: 18px 20px;
+            border-radius: 14px;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .alert-error {
+            background: linear-gradient(135deg, #fef2f2, #fee2e2);
+            border: 1px solid #fecaca;
+            color: #dc2626;
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+            border: 1px solid #bbf7d0;
+            color: #16a34a;
+        }
+
+        .demo-section {
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .demo-title {
+            text-align: center;
+            color: #6b7280;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .demo-user {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .demo-user:hover {
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            transform: translateX(4px);
+        }
+
+        .demo-user-email {
+            font-size: 14px;
+            font-weight: 700;
+            color: #374151;
+        }
+
+        .demo-user-role {
+            font-size: 12px;
+            color: #6b7280;
+            text-transform: uppercase;
+        }
+
+        .loading-spinner {
+            width: 22px;
+            height: 22px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .format-hint {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #6b7280;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <i class="fas fa-balance-scale"></i>
+        </div>
+        <h1>Sistema Jurídico</h1>
+        <p class="subtitle">Faça login para acessar o sistema</p>
+
+        <div id="alertContainer"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="usuario">E-mail ou CPF</label>
+                <div class="input-container">
+                    <i class="fas fa-user input-icon"></i>
+                    <input 
+                        type="text" 
+                        id="usuario" 
+                        name="usuario" 
+                        class="form-control" 
+                        placeholder="seu@email.com ou 000.000.000-00"
+                        required
+                    >
+                </div>
+                <div class="format-hint">
+                    Formato aceito: e-mail válido ou CPF (000.000.000-00)
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="senha">Senha</label>
+                <div class="input-container">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input 
+                        type="password" 
+                        id="senha" 
+                        name="senha" 
+                        class="form-control" 
+                        placeholder="Digite sua senha"
+                        required
+                    >
+                    <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-login" id="btnLogin">
+                <span id="loginText">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Entrar no Sistema
+                </span>
+                <div class="loading-spinner" id="loginSpinner" style="display: none;"></div>
+            </button>
+        </form>
+
+        <div class="demo-section">
+            <div class="demo-title">Contas de Demonstração</div>
+            <div class="demo-user" onclick="preencherCredenciais('admin@sistema.com', 'admin123')">
+                <div>
+                    <div class="demo-user-email">admin@sistema.com</div>
+                    <div class="demo-user-role">Administrador</div>
+                </div>
+                <i class="fas fa-crown" style="color: #9ca3af;"></i>
+            </div>
+            <div class="demo-user" onclick="preencherCredenciais('escritorio@juridico.com', 'juridico2025')">
+                <div>
+                    <div class="demo-user-email">escritorio@juridico.com</div>
+                    <div class="demo-user-role">Escritório</div>
+                </div>
+                <i class="fas fa-building" style="color: #9ca3af;"></i>
+            </div>
+            <div class="demo-user" onclick="preencherCredenciais('123.456.789-00', 'advogado123')">
+                <div>
+                    <div class="demo-user-email">123.456.789-00</div>
+                    <div class="demo-user-role">Advogado</div>
+                </div>
+                <i class="fas fa-gavel" style="color: #9ca3af;"></i>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle senha
+        document.getElementById('togglePassword').addEventListener('click', function() {
+            const senha = document.getElementById('senha');
+            if (senha.type === 'password') {
+                senha.type = 'text';
+                this.classList.remove('fa-eye');
+                this.classList.add('fa-eye-slash');
+            } else {
+                senha.type = 'password';
+                this.classList.remove('fa-eye-slash');
+                this.classList.add('fa-eye');
+            }
+        });
+
+        // Preencher credenciais
+        function preencherCredenciais(usuario, senha) {
+            document.getElementById('usuario').value = usuario;
+            document.getElementById('senha').value = senha;
+        }
+
+        // Mostrar alerta
+        function mostrarAlerta(tipo, mensagem) {
+            const container = document.getElementById('alertContainer');
+            container.innerHTML = `
+                <div class="alert alert-${tipo}">
+                    <i class="fas fa-${tipo === 'error' ? 'exclamation-triangle' : 'check-circle'}"></i>
+                    ${mensagem}
+                </div>
+            `;
+            setTimeout(() => container.innerHTML = '', 5000);
+        }
+
+        // Form submit
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const btn = document.getElementById('btnLogin');
+            const texto = document.getElementById('loginText');
+            const spinner = document.getElementById('loginSpinner');
+            
+            const usuario = document.getElementById('usuario').value.trim();
+            const senha = document.getElementById('senha').value;
+            
+            if (!usuario || !senha) {
+                mostrarAlerta('error', 'Preencha todos os campos');
+                return;
+            }
+            
+            btn.disabled = true;
+            texto.style.display = 'none';
+            spinner.style.display = 'block';
+            
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ usuario, senha })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    mostrarAlerta('success', 'Login realizado! Redirecionando...');
+                    setTimeout(() => window.location.href = '/dashboard', 1500);
+                } else {
+                    mostrarAlerta('error', data.error || 'Erro no login');
+                }
+            } catch (error) {
+                mostrarAlerta('error', 'Erro de conexão');
+            } finally {
+                btn.disabled = false;
+                texto.style.display = 'flex';
+                spinner.style.display = 'none';
+            }
+        });
+
+        document.getElementById('usuario').focus();
+    </script>
+</body>
+</html>

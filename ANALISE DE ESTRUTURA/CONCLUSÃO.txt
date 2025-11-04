@@ -1,0 +1,11 @@
+Estado Atual: Protótipo funcional em estágio monolítico
+Maturidade: MVP (Minimum Viable Product)
+Escalabilidade: Baixa (arquivo único, sem separação)
+Manutenibilidade: Crítica (precisa de refatoração urgente)
+O projeto é sólido em funcionalidade mas frágil em arquitetura.
+A refatoração trará:
+
+Melhor legibilidade
+Facilidade de manutenção
+Preparação para produção
+Suporte para integração com RPA (PyAutoGUI)

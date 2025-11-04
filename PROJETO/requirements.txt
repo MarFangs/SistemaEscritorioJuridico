@@ -1,0 +1,9 @@
+Flask==2.3.2
+Flask-CORS==4.0.0
+Flask-SQLAlchemy==3.0.5
+Flask-Migrate==4.0.4
+python-dotenv==1.0.0
+pandas==2.0.3
+openpyxl==3.1.2
+python-docx==0.8.11
+Werkzeug==2.3.6
